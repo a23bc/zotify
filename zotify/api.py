@@ -835,6 +835,8 @@ class Track(DLContent):
                                                         f'ERROR: {str(e)}')
         
         def custom_tag(tag: str, val: str):
+            if val is None:
+                return
             def custom_mp3_tag(tag: str, val: str):
                 from mutagen.id3 import TXXX
                 file_tags.mfile.tags.add(TXXX(encoding=3, desc=tag.upper(), text=[val]))
