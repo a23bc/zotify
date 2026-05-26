@@ -618,7 +618,7 @@ class DLContent(Content):
         return stdout.split("=")[1].split("\r")[0].split("\n")[0]
     
     def convert_audio_format(self, temppath: PurePath, path: PurePath) -> str | None:
-        output_params = ['-c:a', self._codec]
+        output_params = ['-c:a', self._codec, '-map_metadata', '0']
         if self._codec != 'copy':
             bitrate = Zotify.CONFIG.get_transcode_bitrate()
             if bitrate in {"auto", ""}:
